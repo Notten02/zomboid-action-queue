@@ -34,4 +34,7 @@ longer start (for example, its item was in the cancelled transfer), the rest of 
 - `tools/test.sh` runs the Kahlua subset check, the game API check and the busted specs (needs `lua51` and
   `lua51-busted`).
 - `tools/deploy-dev.sh` copies `Contents/` into `~/Zomboid/Workshop/ActionQueueDisplay`, where the game picks it up as
-  a local mod.
+  a local mod, together with `workshop/preview.png` and a `workshop.txt` built from `workshop/description.txt`, ready
+  for the in-game Workshop uploader.
+- `tools/make-release-art.py` (Python 3 and Pillow) draws the poster and the Workshop preview from
+  `workshop/action-bar.png`, an in-game capture of the panel.

@@ -1,0 +1,18 @@
+[h1]Action Queue Display[/h1]
+
+Ever queued up a pile of actions and lost track of what your character is still going to do? This mod shows your timed action queue as a row of icons in the bottom-left corner of the screen.
+
+[h2]What it does[/h2]
+[list]
+[*][b]See the queue:[/b] the running action comes first, in a larger slot with a progress bar, followed by the queued actions in the order they will run.
+[*][b]Hover for a name:[/b] point at an icon to see what that action is.
+[*][b]Click to cancel:[/b] click an icon to cancel just that action. The rest of the queue keeps going.
+[*][b]Stays out of the way:[/b] the row only shows up when two or more actions are queued. More than eight queued actions collapse into a "+N" slot.
+[/list]
+
+[h2]Compatibility[/h2]
+Build 42.22 or later. Client-side only and replaces no vanilla functions, so it should get along with other mods. Actions added by other mods show up too, with a generic icon if the game can't tell what they are.
+
+Split-screen players other than player 1 get no panel.
+
+Found a bug or an action with a wrong icon? Let me know in the comments.

@@ -36,9 +36,16 @@ insulate("Describe", function()
             assert.are.equal("Open Close Door", Describe.label(a))
         end)
 
+        -- Vanilla's walk actions derive as "ISWalkToTimedAction" and "ISWalkToTimedActionF" (their Type), not by
+        -- their file names.
+        it("names both walk actions with vanilla's translated verb", function()
+            assert.are.equal("Walk to", Describe.label(Fake.action("ISWalkToTimedAction")))
+            assert.are.equal("Walk to", Describe.label(Fake.action("ISWalkToTimedActionF")))
+        end)
+
         it("humanizes unknown class names", function()
             assert.are.equal("Clean Bandage", Describe.humanize("ISCleanBandage"))
-            assert.are.equal("Walk To", Describe.humanize("WalkToTimedAction"))
+            assert.are.equal("Walk To", Describe.humanize("ISWalkToTimedAction"))
             assert.are.equal("?", Describe.humanize(nil))
         end)
 
@@ -64,8 +71,10 @@ insulate("Describe", function()
         end)
 
         it("uses a UI icon per action type, then a generic one", function()
-            local walk = Fake.action("WalkToTimedAction")
+            local walk = Fake.action("ISWalkToTimedAction")
             assert.are.same(Fake.texture("media/ui/emotes/autowalk_on.png"), Describe.texture(walk))
+            local walkF = Fake.action("ISWalkToTimedActionF")
+            assert.are.same(Fake.texture("media/ui/emotes/autowalk_on.png"), Describe.texture(walkF))
             local other = Fake.action("ISSomethingNew")
             assert.are.same(Fake.texture(Describe.DEFAULT_ICON), Describe.texture(other))
         end)

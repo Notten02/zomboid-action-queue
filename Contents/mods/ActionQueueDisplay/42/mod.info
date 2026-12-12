@@ -1,5 +1,6 @@
 name=Action Queue Display
 id=ActionQueueDisplay
+poster=poster.png
 description=Shows your queued timed actions as a row of icons in the bottom-left corner: the running action large with a progress bar, the queued ones after it in order. Hover an icon to see what it is, click it to cancel just that action.
 author=Nick Otten
 modversion=0.1.0

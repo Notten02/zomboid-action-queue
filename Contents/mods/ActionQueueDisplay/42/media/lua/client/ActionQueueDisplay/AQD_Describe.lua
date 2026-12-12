@@ -4,7 +4,8 @@
 
 local Describe = {}
 
--- Action class -> { translation key, text used when the key is missing }.
+-- Action type (the name the class passes to derive, read from action.Type) -> { translation key, text used when the
+-- key is missing }.
 Describe.VERBS = {
     ISEatFoodAction = { "ContextMenu_Eat", "Eat" },
     ISDrinkFromBottle = { "ContextMenu_Drink", "Drink" },
@@ -17,14 +18,14 @@ Describe.VERBS = {
     ISApplyBandage = { "ContextMenu_Bandage", "Bandage" },
     ISWashYourself = { "ContextMenu_Wash", "Wash" },
     ISTakePillAction = { nil, "Take" },
-    WalkToTimedAction = { "ContextMenu_Walk_to", "Walk to" },
-    WalkToTimedActionF = { "ContextMenu_Walk_to", "Walk to" },
+    ISWalkToTimedAction = { "ContextMenu_Walk_to", "Walk to" },
+    ISWalkToTimedActionF = { "ContextMenu_Walk_to", "Walk to" },
 }
 
--- Action class -> vanilla UI texture, for actions without an item or recipe icon.
+-- Action type -> vanilla UI texture, for actions without an item or recipe icon.
 Describe.TYPE_ICONS = {
-    WalkToTimedAction = "media/ui/emotes/autowalk_on.png",
-    WalkToTimedActionF = "media/ui/emotes/autowalk_on.png",
+    ISWalkToTimedAction = "media/ui/emotes/autowalk_on.png",
+    ISWalkToTimedActionF = "media/ui/emotes/autowalk_on.png",
     ISDismantleAction = "media/ui/Furniture_Disassemble.png",
     ISDestroyStuffAction = "media/ui/Furniture_Disassemble.png",
     ISBuildAction = "media/ui/Build_Tool.png",
@@ -64,7 +65,7 @@ function Describe.inventoryItem(value)
     return nil
 end
 
--- "ISCleanBandage" -> "Clean Bandage", "WalkToTimedAction" -> "Walk To".
+-- "ISCleanBandage" -> "Clean Bandage", "ISWalkToTimedAction" -> "Walk To".
 function Describe.humanize(typeName)
     local s = tostring(typeName or "")
     s = (s:gsub("^IS", ""))
